@@ -1,0 +1,20 @@
+{
+ "companyName": "Flanne",
+ "productName": "MinutesTillDawn",
+ "productVersion": "0.6.6",
+ "dataUrl": "webgl-2019.data.unityweb?v=clean",
+ "wasmCodeUrl": "webgl-2019.wasm.code.unityweb?v=clean",
+ "wasmFrameworkUrl": "webgl-2019.wasm.framework.unityweb?v=clean",
+ "graphicsAPI": [
+  "WebGL 2.0",
+  "WebGL 1.0"
+ ],
+ "webglContextAttributes": {
+  "preserveDrawingBuffer": false
+ },
+ "splashScreenStyle": "Dark",
+ "backgroundColor": "#231F20",
+ "developmentBuild": false,
+ "multithreading": false,
+ "unityVersion": "2019.4.40f1"
+}

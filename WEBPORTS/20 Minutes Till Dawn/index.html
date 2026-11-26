@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>20 Minutes Till Dawn</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css?v=3">
+    <script src="TemplateData/UnityProgress.js"></script>
+    <script>
+  /* Flanne DPR fix */
+  Object.defineProperty(window, 'devicePixelRatio', { value: 1, configurable: true });
+  function fixUnityPointerCoordinates(e) {
+    if (!e.target || e.target.id !== '#canvas') return;
+    var c = e.target;
+    var r = c.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var x = r.left + (e.clientX - r.left) * (c.width / r.width);
+    var y = r.top + (e.clientY - r.top) * (c.height / r.height);
+    ['clientX', 'screenX', 'pageX'].forEach(function (k) {
+      Object.defineProperty(e, k, { value: x, configurable: true });
+    });
+    ['clientY', 'screenY', 'pageY'].forEach(function (k) {
+      Object.defineProperty(e, k, { value: y, configurable: true });
+    });
+  }
+  ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mousemove', 'mouseup', 'click'].forEach(function (t) {
+    document.addEventListener(t, fixUnityPointerCoordinates, true);
+  });
+</script>
+    <script src="Build/UnityLoader.js"></script>
+    <script>
+      var unityInstance = UnityLoader.instantiate("unityContainer", "Build/webgl-2019.json", {onProgress: UnityProgress});
+    </script>
+  </head>
+  <body>
+    <div class="webgl-content">
+      <div id="unityContainer"></div>
+    </div>
+  </body>
+</html>
