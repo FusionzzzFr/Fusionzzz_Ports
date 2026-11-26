@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="front-half" clipPathUnits="userSpaceOnUse">
+      <rect x="0" y="34" width="64" height="30" />
+    </clipPath>
+  </defs>
+
+  <!-- back half of the ring -->
+  <g transform="rotate(-18 32 34)">
+    <ellipse cx="32" cy="34" rx="27" ry="9" fill="none" stroke="#000000" stroke-width="9" />
+    <ellipse cx="32" cy="34" rx="27" ry="9" fill="none" stroke="#ffffff" stroke-width="5" />
+  </g>
+
+  <!-- planet -->
+  <circle cx="32" cy="29" r="14" fill="#ffffff" stroke="#000000" stroke-width="4" />
+
+  <!-- front half of the ring -->
+  <g transform="rotate(-18 32 34)" clip-path="url(#front-half)">
+    <ellipse cx="32" cy="34" rx="27" ry="9" fill="none" stroke="#000000" stroke-width="9" />
+    <ellipse cx="32" cy="34" rx="27" ry="9" fill="none" stroke="#ffffff" stroke-width="5" />
+  </g>
+</svg>
