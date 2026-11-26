@@ -8,7 +8,6 @@
   --text-muted: #c4c4c4;
   --text-dim: #9a9a9a;
   --border: #303030;
-  --border-light: #454545;
   --radius: 6px;
   --max-width: 1120px;
 }
@@ -132,6 +131,12 @@ p { margin: 0 0 14px; }
 /* Sections */
 .section { padding: 88px 0; }
 .section-alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+/* Skip rendering sections that are offscreen to save memory */
+#working-on, #engines, #about {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
 
 .section-heading {
   margin-bottom: 32px;

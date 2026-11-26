@@ -24,20 +24,31 @@ searchInput.addEventListener('input', () => {
 
 // Open games in a full-screen view with just the header and a back button
 const gamePlayer = document.getElementById('gamePlayer');
-const gameFrame = document.getElementById('gameFrame');
 const backButton = document.getElementById('backButton');
+let gameFrame = null;
 
 function closeGame() {
+  // Remove the iframe entirely so the browser can free the game's memory
+  if (gameFrame) {
+    gameFrame.remove();
+    gameFrame = null;
+  }
   gamePlayer.hidden = true;
-  gameFrame.src = 'about:blank';
   document.body.classList.remove('game-open');
   backButton.hidden = true;
 }
 
 document.querySelectorAll('.play-button').forEach((button) => {
   button.addEventListener('click', () => {
+    if (gameFrame) gameFrame.remove();
+
+    gameFrame = document.createElement('iframe');
     gameFrame.title = button.dataset.title;
     gameFrame.src = button.dataset.game;
+    gameFrame.allow = 'fullscreen; gamepad; autoplay';
+    gameFrame.allowFullscreen = true;
+    gamePlayer.appendChild(gameFrame);
+
     gamePlayer.hidden = false;
     document.body.classList.add('game-open');
     backButton.hidden = false;
