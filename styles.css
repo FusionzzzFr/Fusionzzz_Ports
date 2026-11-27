@@ -133,7 +133,7 @@ p { margin: 0 0 14px; }
 .section-alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
 /* Skip rendering sections that are offscreen to save memory */
-#working-on, #engines, #about {
+#engines, #about {
   content-visibility: auto;
   contain-intrinsic-size: auto 320px;
 }
@@ -144,20 +144,6 @@ p { margin: 0 0 14px; }
 }
 
 .section-heading p { color: var(--text-dim); margin: 0; }
-
-/* Currently working on */
-.work-card .card-image { cursor: default; }
-
-.work-status {
-  display: inline-block;
-  align-self: flex-start;
-  margin-bottom: 14px;
-  color: var(--text-dim);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 
 /* What I port */
 .engine-list {
