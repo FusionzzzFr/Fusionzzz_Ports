@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>minusb</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+    #unity-canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 960px; height: 540px; display: block; background: #000; }
+    #unity-warning { position: absolute; top: 0; left: 0; right: 0; z-index: 10; font: 12px Arial, sans-serif; color: #fff; pointer-events: none; }
+    #unity-warning div { padding: 8px 12px; background: rgba(0, 0, 0, 0.85); }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" width="960" height="540" tabindex="-1"></canvas>
+  <div id="unity-warning"></div>
+  <script>
+    const canvas = document.getElementById('unity-canvas');
+    const warning = document.getElementById('unity-warning');
+
+    function showBanner(message, type) {
+      const line = document.createElement('div');
+      line.textContent = message;
+      if (type === 'error') line.style.background = 'rgba(180, 0, 0, 0.9)';
+      else if (type === 'warning') line.style.background = 'rgba(160, 120, 0, 0.9)';
+      warning.appendChild(line);
+      if (type !== 'error') setTimeout(() => line.remove(), 5000);
+    }
+
+    const config = {
+      dataUrl: 'Build/minusb.data',
+      frameworkUrl: 'Build/minusb.framework.js',
+      codeUrl: 'Build/minusb.wasm',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: 'Bermud',
+      productName: 'minusb',
+      productVersion: '2.0',
+      showBanner: showBanner
+    };
+
+    const script = document.createElement('script');
+    script.src = 'Build/minusb.loader.js';
+    script.onload = () => {
+      createUnityInstance(canvas, config, () => {}).then((unityInstance) => {
+        window.unityInstance = unityInstance;
+      }).catch((message) => showBanner(String(message), 'error'));
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
