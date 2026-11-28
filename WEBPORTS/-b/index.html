@@ -18,6 +18,14 @@
     const canvas = document.getElementById('unity-canvas');
     const warning = document.getElementById('unity-warning');
 
+    // Chromium throttles requestAnimationFrame for this canvas when the desktop
+    // app window is not the foreground compositor client. A timer-driven frame
+    // pump keeps the Unity loop running at a steady rate in that case.
+    window.requestAnimationFrame = function(callback) {
+      return setTimeout(function() { callback(performance.now()); }, 16);
+    };
+    window.cancelAnimationFrame = function(id) { clearTimeout(id); };
+
     function showBanner(message, type) {
       const line = document.createElement('div');
       line.textContent = message;
