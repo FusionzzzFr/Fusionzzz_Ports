@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Fusionzzz Ports — games ported to the web, playable right in your browser." />
   <title>Fusionzzz Ports</title>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -18,8 +19,9 @@
       </button>
 
       <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-        <a href="#ports">Ports <span class="nav-count" id="portCount">1</span></a>
+        <a href="#ports">Ports</a>
         <a href="#engines">What I port</a>
+        <a href="#about">About</a>
       </nav>
 
       <button class="back-button" id="backButton" type="button" hidden>&larr; Go back</button>
@@ -30,20 +32,23 @@
     <!-- Ports -->
     <section class="section section-alt" id="ports">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <h2>Ports</h2>
         </div>
 
-        <div class="port-search">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m16.5 16.5 4 4" />
-          </svg>
-          <input type="search" id="portSearch" placeholder="Search ports..." aria-label="Search ports" autocomplete="off" />
+        <div class="search-row reveal">
+          <div class="port-search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m16.5 16.5 4 4" />
+            </svg>
+            <input type="search" id="portSearch" placeholder="Search ports..." aria-label="Search ports" autocomplete="off" />
+          </div>
+          <span class="port-total" id="portTotal" aria-live="polite">0 ports</span>
         </div>
 
         <div class="grid grid-3" id="portGrid">
-          <article class="card port-card">
+          <article class="card port-card reveal">
             <button class="card-image play-button" type="button" data-game="WEBPORTS/20%20Minutes%20Till%20Dawn/index.html" data-title="20 Minutes Till Dawn" aria-label="Play 20 Minutes Till Dawn">
               <img src="WEBPORTS/20%20Minutes%20Till%20Dawn/header.jpg" alt="20 Minutes Till Dawn" width="460" height="215" decoding="async" />
             </button>
@@ -53,7 +58,7 @@
             </div>
           </article>
 
-          <article class="card port-card">
+          <article class="card port-card reveal">
             <button class="card-image play-button" type="button" data-game="WEBPORTS/Angry%20Birds%20Epic/play.html" data-title="Angry Birds Epic" aria-label="Play Angry Birds Epic">
               <img src="WEBPORTS/Angry%20Birds%20Epic/abrepic.webp" alt="Angry Birds Epic" loading="lazy" decoding="async" />
             </button>
@@ -63,12 +68,12 @@
             </div>
           </article>
 
-          <article class="card port-card">
+          <article class="card port-card reveal">
             <button class="card-image play-button" type="button" data-game="WEBPORTS/-b/index.html" data-title="-b game" aria-label="Play -b game">
               <img src="WEBPORTS/-b/69f5147005a72.jpg" alt="-b game" loading="lazy" decoding="async" />
             </button>
             <div class="card-body">
-              <h3>-b</h3>
+              <h3>-b game</h3>
               <button class="card-link play-button" type="button" data-game="WEBPORTS/-b/index.html" data-title="-b game">Play now <span aria-hidden="true">&rarr;</span></button>
             </div>
           </article>
@@ -81,15 +86,15 @@
     <!-- What I port -->
     <section class="section" id="engines">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <h2>What I port</h2>
           <p>Games made with these engines:</p>
         </div>
 
         <div class="engine-list">
-          <a class="engine" href="https://www.clickteam.com/" target="_blank" rel="noopener">Clickteam</a>
-          <a class="engine" href="https://unity.com/" target="_blank" rel="noopener">Unity</a>
-          <a class="engine" href="https://www.gamemaker.io/" target="_blank" rel="noopener">GameMaker</a>
+          <a class="engine reveal" href="https://www.clickteam.com/" target="_blank" rel="noopener">Clickteam</a>
+          <a class="engine reveal" href="https://unity.com/" target="_blank" rel="noopener">Unity</a>
+          <a class="engine reveal" href="https://www.gamemaker.io/" target="_blank" rel="noopener">GameMaker</a>
         </div>
       </div>
     </section>
@@ -99,11 +104,11 @@
     <!-- About -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <h2>About</h2>
         </div>
 
-        <div class="about-copy">
+        <div class="about-copy reveal">
           <p>I'm Fusionzzz. I mess around with game ports and put the ones that actually work up here.</p>
           <p>Something broken, or want me to try a game? Message me on <a href="https://discord.com/users/994281673212567682" target="_blank" rel="noopener">Discord</a> — I'm fusionzzzfr there.</p>
         </div>

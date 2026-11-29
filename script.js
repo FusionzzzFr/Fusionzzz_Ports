@@ -5,8 +5,17 @@ const searchInput = document.getElementById('portSearch');
 const portCards = document.querySelectorAll('.port-card');
 const noResults = document.getElementById('noResults');
 
-// Keep the nav count in sync with the ports
-document.getElementById('portCount').textContent = portCards.length;
+// Keep the count beside the search bar in sync with the ports
+const totalPorts = portCards.length;
+const portTotal = document.getElementById('portTotal');
+
+function updatePortTotal(visible) {
+  portTotal.textContent = visible === totalPorts
+    ? `${totalPorts} ${totalPorts === 1 ? 'port' : 'ports'}`
+    : `${visible} of ${totalPorts} ports`;
+}
+
+updatePortTotal(totalPorts);
 
 searchInput.addEventListener('input', () => {
   const query = searchInput.value.trim().toLowerCase();
@@ -20,7 +29,30 @@ searchInput.addEventListener('input', () => {
   });
 
   noResults.hidden = visible !== 0;
+  updatePortTotal(visible);
 });
+
+// Reveal content once as it scrolls into view, with a subtle group stagger
+const revealItems = document.querySelectorAll('.reveal');
+
+revealItems.forEach((item) => {
+  const siblings = Array.from(item.parentElement.children).filter((el) => el.classList.contains('reveal'));
+  item.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(item), 5) * 60}ms`);
+});
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add('is-visible'));
+}
 
 // Open games in a full-screen view with just the header and a back button
 const gamePlayer = document.getElementById('gamePlayer');
